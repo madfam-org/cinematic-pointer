@@ -36,6 +36,7 @@ COPY tsconfig.json ./
 COPY src ./src
 COPY catalog ./catalog
 COPY journeys ./journeys
+COPY site/web/footage/SOURCE.json ./site/web/footage/SOURCE.json
 COPY LICENSE NOTICE ./
 
 # The home directory already exists by now (npm made it, as root), so it is handed over

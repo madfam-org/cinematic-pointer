@@ -171,6 +171,7 @@ test('helpers', () => {
 test('every shipped footage and typeface file has a record', () => {
   const footage = JSON.parse(read('site/web/footage/SOURCE.json'));
   const fonts = JSON.parse(read('site/web/fonts/SOURCE.json'));
+  assert.ok(site.assets.has(`/footage/${footage.publishedClip.file}`));
   const recorded = new Set([
     ...Object.keys(footage.files).map((f) => `/footage/${f}`),
     ...Object.values(fonts.families).flatMap((f) =>

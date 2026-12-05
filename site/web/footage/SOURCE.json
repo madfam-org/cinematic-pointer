@@ -11,6 +11,11 @@
     "height": 720,
     "sha256": "4456c8ded293c43542a4f912b5896abd28eebb13e552734a98ce976c79ad6650"
   },
+  "publishedClip": {
+    "file": "enclii-landing-take.mp4",
+    "width": 960,
+    "height": 540
+  },
   "files": {
     "enclii-landing-take.mp4": "The whole take, scaled to 960x540 (H.264 CRF 27, AAC 96 kb/s) with FFmpeg.",
     "shot-1.webp": "Frame at 1.2 s (title card), 960x540.",

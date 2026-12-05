@@ -4,10 +4,12 @@
   "description": "Automated system that replays preplanned journeys and produces cinematic videos where the cursor is the protagonist",
   "main": "dist/index.js",
   "bin": {
-    "cinematic-pointer": "./dist/cli.js"
+    "cinematic-pointer": "./dist/cli.js",
+    "cinematic-pointer-mcp": "./dist/mcp.js"
   },
   "scripts": {
     "dev": "tsx watch src/cli.ts",
+    "mcp": "tsx src/mcp.ts",
     "build": "tsc",
     "clean": "rm -rf dist",
     "rebuild": "npm run clean && npm run build",
@@ -41,6 +43,7 @@
     "node": ">=20.0.0"
   },
   "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
     "chalk": "^5.3.0",
     "commander": "^12.1.0",
     "esbuild": "0.28.2",
