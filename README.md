@@ -38,6 +38,14 @@ The tool's landing is served at [trailer.madfam.io](https://trailer.madfam.io) f
 `/`, English at `/en`). It shows a real take and says what the tool does today. See
 [`docs/DEPLOYMENT.md`](./docs/DEPLOYMENT.md).
 
+### Public showreel MCP
+
+Run `npm ci` and `npm run build`, then configure your MCP client to launch
+`node /absolute/path/to/cinematic-pointer/dist/mcp.js` over stdio.
+The only tool, `get_public_showreel`, takes an empty object and reads the published clip's
+URL, dimensions and recorded provenance from the checked-in footage record. It needs no browser,
+FFmpeg or credentials. The client can open the public media URL independently.
+
 ## Quick Start
 
 ### Installation

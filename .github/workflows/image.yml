@@ -24,6 +24,7 @@ on:
       - src/**
       - catalog/**
       - journeys/**
+      - site/web/footage/SOURCE.json
       - .github/workflows/image.yml
   push:
     branches: [main]
@@ -36,6 +37,7 @@ on:
       - src/**
       - catalog/**
       - journeys/**
+      - site/web/footage/SOURCE.json
       - .github/workflows/image.yml
   workflow_dispatch:
 
