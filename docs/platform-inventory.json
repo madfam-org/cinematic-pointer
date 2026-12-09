@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "product": "cinematic-pointer",
+  "service": "cinematic-pointer",
+  "owner": "cinematic-pointer",
+  "coverage": "partial",
+  "source_revision": "7e45ec9f83e2e7a6c0e60fb8414b57e1e7eb9b98",
+  "observed_at": "2026-12-09T13:18:24+00:00",
+  "capabilities": [
+    {
+      "id": "public-showreel",
+      "label": "Consultar el video de muestra",
+      "job": "Consultar los datos del clip público producido por Cinematic Pointer.",
+      "audience": "platform_users",
+      "lifecycle": "implemented",
+      "evidence_url": "https://github.com/madfam-org/cinematic-pointer/blob/7e45ec9f83e2e7a6c0e60fb8414b57e1e7eb9b98/src/mcp/showreel.ts",
+      "surfaces": [
+        {
+          "kind": "mcp",
+          "entry": "get_public_showreel",
+          "action": "read",
+          "access": "local_client",
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/cinematic-pointer/blob/7e45ec9f83e2e7a6c0e60fb8414b57e1e7eb9b98/src/mcp/showreel.ts"
+        }
+      ],
+      "offers": []
+    }
+  ]
+}
