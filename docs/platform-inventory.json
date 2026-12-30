@@ -4,16 +4,16 @@
   "service": "cinematic-pointer",
   "owner": "cinematic-pointer",
   "coverage": "partial",
-  "source_revision": "7e45ec9f83e2e7a6c0e60fb8414b57e1e7eb9b98",
-  "observed_at": "2026-12-09T13:18:24+00:00",
+  "source_revision": "1e761ebf3ba978febbb262313186e3443063ce45",
+  "observed_at": "2026-12-30T20:32:30+00:00",
   "capabilities": [
     {
       "id": "public-showreel",
-      "label": "Consultar el video de muestra",
-      "job": "Consultar los datos del clip público producido por Cinematic Pointer.",
+      "label": "Consultar los datos del video de muestra",
+      "job": "Consultar el enlace, las dimensiones y el origen del video de muestra sin reproducirlo.",
       "audience": "platform_users",
       "lifecycle": "implemented",
-      "evidence_url": "https://github.com/madfam-org/cinematic-pointer/blob/7e45ec9f83e2e7a6c0e60fb8414b57e1e7eb9b98/src/mcp/showreel.ts",
+      "evidence_url": "https://github.com/madfam-org/cinematic-pointer/blob/1e761ebf3ba978febbb262313186e3443063ce45/src/mcp.ts#L8-L20",
       "surfaces": [
         {
           "kind": "mcp",
@@ -21,7 +21,109 @@
           "action": "read",
           "access": "local_client",
           "observed": "source_reviewed",
-          "evidence_url": "https://github.com/madfam-org/cinematic-pointer/blob/7e45ec9f83e2e7a6c0e60fb8414b57e1e7eb9b98/src/mcp/showreel.ts"
+          "evidence_url": "https://github.com/madfam-org/cinematic-pointer/blob/1e761ebf3ba978febbb262313186e3443063ce45/src/mcp/showreel.ts#L20-L49",
+          "server": "cinematic-pointer",
+          "transport": "stdio"
+        }
+      ],
+      "offers": []
+    },
+    {
+      "id": "catalog-journeys",
+      "label": "Preparar guiones desde el catálogo",
+      "job": "Generar recorridos de lectura para las páginas de los productos y sus planes. Al regenerarlos se sustituyen los guiones anteriores y se retiran los que ya no corresponden.",
+      "audience": "platform_users",
+      "lifecycle": "implemented",
+      "evidence_url": "https://github.com/madfam-org/cinematic-pointer/blob/1e761ebf3ba978febbb262313186e3443063ce45/src/catalog/index.ts#L219-L230",
+      "surfaces": [
+        {
+          "kind": "cli",
+          "entry": "cinematic-pointer catalog generate",
+          "action": "write",
+          "access": "local_client",
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/cinematic-pointer/blob/1e761ebf3ba978febbb262313186e3443063ce45/src/cli.ts#L79-L88",
+          "setup": "Usa el catálogo autorizado y un directorio exclusivo para los guiones generados."
+        }
+      ],
+      "offers": []
+    },
+    {
+      "id": "journey-check",
+      "label": "Comprobar los guiones generados",
+      "job": "Detectar guiones faltantes, desactualizados o que ya no corresponden al catálogo antes de grabar.",
+      "audience": "platform_users",
+      "lifecycle": "implemented",
+      "evidence_url": "https://github.com/madfam-org/cinematic-pointer/blob/1e761ebf3ba978febbb262313186e3443063ce45/src/catalog/index.ts#L192-L216",
+      "surfaces": [
+        {
+          "kind": "cli",
+          "entry": "cinematic-pointer catalog check",
+          "action": "read",
+          "access": "local_client",
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/cinematic-pointer/blob/1e761ebf3ba978febbb262313186e3443063ce45/src/cli.ts#L90-L95",
+          "setup": "Indica el mismo catálogo y directorio que se usaron al generar los guiones."
+        }
+      ],
+      "offers": []
+    },
+    {
+      "id": "record-journey",
+      "label": "Grabar un recorrido web",
+      "job": "Reproducir un guion en el navegador elegido y guardar una toma para la demostración.",
+      "audience": "platform_users",
+      "lifecycle": "implemented",
+      "evidence_url": "https://github.com/madfam-org/cinematic-pointer/blob/1e761ebf3ba978febbb262313186e3443063ce45/src/commands/run.ts#L23-L56",
+      "surfaces": [
+        {
+          "kind": "cli",
+          "entry": "cinematic-pointer run <journey>",
+          "action": "write",
+          "access": "local_client",
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/cinematic-pointer/blob/1e761ebf3ba978febbb262313186e3443063ce45/src/cli.ts#L23-L37",
+          "setup": "Usa un guion revisado de páginas públicas de MADFAM, sin iniciar sesión. Selecciona un navegador instalado y activa la grabación."
+        }
+      ],
+      "offers": []
+    },
+    {
+      "id": "video-exports",
+      "label": "Preparar versiones del video",
+      "job": "Convertir una toma a varios formatos y proporciones. Revisar los resultados de cada archivo y los motivos de los fallos.",
+      "audience": "platform_users",
+      "lifecycle": "implemented",
+      "evidence_url": "https://github.com/madfam-org/cinematic-pointer/blob/1e761ebf3ba978febbb262313186e3443063ce45/src/commands/export.ts#L24-L55",
+      "surfaces": [
+        {
+          "kind": "cli",
+          "entry": "cinematic-pointer export <video>",
+          "action": "write",
+          "access": "local_client",
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/cinematic-pointer/blob/1e761ebf3ba978febbb262313186e3443063ce45/src/cli.ts#L113-L124",
+          "setup": "Indica una toma autorizada y los formatos y proporciones deseados, o elige perfiles de destino."
+        }
+      ],
+      "offers": []
+    },
+    {
+      "id": "catalog-tour",
+      "label": "Montar un recorrido con capturas",
+      "job": "Crear un recorrido en video con capturas locales del catálogo y comprobar qué productos faltan o si la grabación fue parcial.",
+      "audience": "platform_users",
+      "lifecycle": "implemented",
+      "evidence_url": "https://github.com/madfam-org/cinematic-pointer/blob/1e761ebf3ba978febbb262313186e3443063ce45/src/commands/tour.ts#L158-L184",
+      "surfaces": [
+        {
+          "kind": "cli",
+          "entry": "cinematic-pointer tour",
+          "action": "write",
+          "access": "local_client",
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/cinematic-pointer/blob/1e761ebf3ba978febbb262313186e3443063ce45/src/cli.ts#L126-L141",
+          "setup": "Prepara las capturas autorizadas por producto. Indica su carpeta y el catálogo."
         }
       ],
       "offers": []
